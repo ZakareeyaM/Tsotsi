@@ -1,40 +1,29 @@
 # Tsotsi – Grade 11 study site
 
-Plain HTML, CSS and JavaScript, plus one Vercel serverless function for AI essay marking.
+An interactive study site for *Tsotsi* by Athol Fugard, built for South African Grade 11 English learners. Plain HTML, CSS and JavaScript with one serverless function. No framework and no build step.
 
-```
-index.html      page shell
-styles.css      all styling
-app.js          all content, quizzes, essay marking, progress tracking
-images/         character photos, cover, favicon
-api/mark.js     serverless function that calls the Anthropic API (keeps your key secret)
-vercel.json     lets the marking function run up to 60 seconds
-```
+**Live site:** _add your Vercel link here_
 
-## Deploy to Vercel (GitHub route)
-1. Create a GitHub repository and upload everything in this folder (keep the `api` and `images` folders).
-2. Go to vercel.com, sign in, choose **Add New → Project**, import the repository.
-3. Framework preset: **Other**. Leave build and output settings empty. Click **Deploy**.
-4. In the project, open **Settings → Environment Variables** and add:
-   - `ANTHROPIC_API_KEY` = your key from console.anthropic.com
-   - (optional) `ANTHROPIC_MODEL` = a different Claude model id
-5. Open **Deployments**, click the three dots on the latest one, choose **Redeploy** so the key takes effect.
+## What it does
+- 12 chapter pages with summaries, event tables and mood analysis, plus a progress tracker
+- 20 character study pages (journey tables, decisions, development, exam questions)
+- Practice modes: multiple choice, fill-in-the-blanks (with spelling tolerance), short answer, essays and a review of past mistakes
+- Essay practice in four modes, including a timed mode with autosave
+- Essay marking in two layers:
+  - a rule-based quick check that first judges whether the essay answers the question at all, then rates each point from "mentioned" to "thoroughly analysed";
+  - an optional AI marking pass through a serverless function that keeps the API key secret
+- Dashboard and progress saved in the browser (localStorage)
+- Responsive layout (desktop, tablet, phone), dark theme, keyboard focus styles
 
-## Deploy with the Vercel CLI
+## Structure
 ```
-npm i -g vercel
-cd tsotsi-site
-vercel            # first deploy, answer the prompts
-vercel env add ANTHROPIC_API_KEY
-vercel --prod
+index.html   styles.css   app.js   api/mark.js   vercel.json
 ```
+`api/mark.js` supports Gemini, Anthropic or OpenAI keys through environment variables (`GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`) and rate-limits requests.
 
-## Test locally
-`vercel dev` runs the site and the API function together (put the key in a `.env.local` file, which is git-ignored).
-Opening `index.html` directly works too, but the "Mark with AI" button needs the function.
+## Deploying
+Import the repository into Vercel (framework: Other), add one API key as an environment variable, and redeploy.
 
 ## Notes
-- Without `ANTHROPIC_API_KEY` the site works fully; the AI button shows a clear "not set up" message.
-- Progress is saved in each learner's own browser (localStorage), not on a server.
-- The function limits each visitor to 8 AI markings per 10 minutes (best effort). Also set a monthly spend limit in the Anthropic console.
-- Several images are film stills, a film poster and archival photographs. Check permissions before sharing the site publicly.
+- Study content follows a supplied study-guide pack; essay rubric and practice questions are original and marked as practice material, not official memos.
+- Character portraits in this public version are original illustrations.
