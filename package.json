@@ -1,0 +1,7 @@
+{
+  "name": "tsotsi-study-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive Grade 11 study site for Tsotsi by Athol Fugard",
+  "engines": { "node": ">=18" }
+}

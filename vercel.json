@@ -1,0 +1,3 @@
+{
+  "functions": { "api/mark.js": { "maxDuration": 60 } }
+}
