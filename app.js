@@ -157,7 +157,14 @@ window.av=function(s,z){var low=s=="morris",f="#171e19",body=s=="baby"?'<rect x=
 return '<svg role="img" aria-label="Illustration for '+CHP[s].n+' (symbolic, not a likeness)" width="'+z+'" height="'+Math.round(z*1.17)+'" viewBox="0 0 120 140"><rect width="120" height="140" fill="'+COL[s]+'"/>'+body+(EM[s]||"")+'</svg>'};
 window.tiles=function(){return '<div class="tiles">'+Object.keys(CHP).map(function(k){return '<a class="tile" href="#characters/'+k+'">'+pic(k,96)+'<span class="t">'+CHP[k].n+'</span><span class="s">'+(CHP[k].role||"Main character")+'</span></a>'}).join("")+'</div><p class="note">Photos are either stills from the 2005 film adaptation (labelled as supplied) or, where a page says so, visual references that are not the character. The film differs from the novel, so use the book for exam answers. Characters without a photo have original symbolic illustrations.</p>'};
 })();
-var PH={};
+var PH={"tsotsi": ["images/tsotsi.jpg", "Presley Chweneyagae"], "miriam": ["images/miriam.jpg", "Terry Pheto"], "boston": ["images/boston.jpg", "Mothusi Magano"], "butcher": ["images/butcher.jpg", "Zenzo Ngqobe"], "dieaap": ["images/dieaap.jpg", "Kenneth Nkosi"], "fela": ["images/fela.jpg", "Zola"], "morris": ["images/morris.jpg", "Jerry Mofokeng"], "johndube": ["images/johndube.jpg", "Rapulana Seiphemo"], "pumla": ["images/pumla.jpg", "Nambitha Mpumlwana"], "smit": ["images/smit.jpg", "Ian Roberts"], "zuma": ["images/zuma.jpg", "Percy Matsemela"], "soekie": ["images/soekie.jpg", "Thembi Nyandeni"]};
+PH.baby=["images/baby.jpg", "", "f", "Shows an adult holding a baby; the film used child actors."];
+PH.gumboot=["images/gumboot.jpg", "Owen Sejake", "f", "Shows several people, so it is unclear which one is Gumboot."];
+PH.ransome=["images/ransome.jpg", "", "r", ""];
+PH.isaiah=["images/isaiah.jpg", "", "r", ""];
+PH.cassim=["images/cassim.jpg", "", "r", ""];
+PH.petah=["images/petah.jpg", "", "r", "The guide does not describe what Petah looks like."];
+PH.marty=["images/marty.jpg", "", "r", "The guide does not describe what Marty looks like."];
 function cap(p){return p[2]=="r"?'Visual reference only: this is not a photograph of the character, and the person shown has no connection to the novel. '+(p[3]||''):'Film still, 2005 adaptation'+(p[1]?': '+p[1]+' (label as supplied)':' (as supplied)')+'. '+(p[3]||'')+' The film differs from the novel.'}
 function pic(k,z){var p=PH[k];return p?'<img src="'+p[0]+'" alt="'+(p[2]=="r"?'Visual reference, not the character':'Film still, as supplied')+'">':av(k,z)}
 var $=function(s){return document.querySelector(s)};

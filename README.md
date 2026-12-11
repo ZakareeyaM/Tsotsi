@@ -4,7 +4,7 @@ Interactive study site for *Tsotsi* by Athol Fugard. Plain HTML, CSS and JavaScr
 
 ```
 index.html  styles.css  app.js        the site
-favicon.ico site.webmanifest images/  tab icon, install icons, header cover
+favicon.ico site.webmanifest images/  tab icon, install icons, header cover and character photos
 api/mark.js                           AI marking function (keeps the API key on the server)
 vercel.json  package.json  .env.example  tests/live-check.mjs
 ```
